@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cosmic Store by Violet Media — AI meditation music, wellness products, and guided experiences. Coming soon." />
+  <meta name="theme-color" content="#050214" />
+  <title>Cosmic Store — Coming Soon | Violet Media</title>
+
+  <link rel="icon" type="image/png" href="https://violetmedia.org/favicon.png" />
+  <meta property="og:title" content="Cosmic Store — Coming Soon" />
+  <meta property="og:description" content="AI meditation music, wellness products, and guided experiences. Coming soon from Violet Media." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --violet: #8A2BE2;
+      --gold: #D7B15A;
+      --ink: #050214;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(900px 600px at 50% 30%, rgba(138,43,226,0.18), transparent 55%),
+                  radial-gradient(700px 500px at 80% 70%, rgba(45,107,255,0.10), transparent 55%),
+                  radial-gradient(600px 400px at 20% 80%, rgba(215,177,90,0.08), transparent 55%),
+                  linear-gradient(180deg, #050214 0%, #03010A 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 40px 24px;
+      max-width: 640px;
+    }
+
+    /* Animated glow orb */
+    .orb {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: 10%;
+      left: 30%;
+      background: var(--violet);
+    }
+
+    .orb-2 {
+      bottom: 15%;
+      right: 25%;
+      background: var(--gold);
+      animation-delay: -4s;
+      opacity: 0.15;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -20px) scale(1.1); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(138,43,226,0.12);
+      border: 1px solid rgba(138,43,226,0.3);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--violet);
+      box-shadow: 0 0 16px rgba(138,43,226,0.6);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 8vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+
+    .cosmic-text {
+      background: linear-gradient(135deg, #ffffff 0%, rgba(167,139,250,0.95) 35%, rgba(138,43,226,0.95) 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold), #E8C960);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 3vw, 20px);
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .feature:hover {
+      border-color: rgba(138,43,226,0.3);
+      background: rgba(138,43,226,0.06);
+    }
+
+    .feature i {
+      font-size: 24px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .feature-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .btn-cosmic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(138,43,226,1) 0%, rgba(219,39,119,1) 55%, rgba(215,177,90,0.95) 100%);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(138,43,226,0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-cosmic:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 42px rgba(219,39,119,0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-weight: 800;
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(17,8,38,0.35);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: rgba(138,43,226,0.35);
+    }
+
+    .footer {
+      animation: fadeInUp 0.8s ease 0.5s both;
+      color: rgba(255,255,255,0.25);
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: rgba(138,43,226,0.7);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<div class="container">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Coming Soon
+  </div>
+
+  <h1><span class="cosmic-text">Cosmic</span> <span class="gold-text">Store</span></h1>
+
+  <p class="subtitle">AI meditation music, curated wellness products, and guided cosmic experiences — all in one place. Launching soon from Violet Media.</p>
+
+  <div class="features">
+    <div class="feature">
+      <i class="fa-solid fa-headphones text-purple-400"></i>
+      <div class="feature-title">Meditation Music</div>
+      <div class="feature-sub">AI-crafted soundscapes</div>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-spa text-pink-300"></i>
+      <div class="feature-title">Wellness Products</div>
+      <div class="feature-sub">Curated essentials</div>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-moon text-yellow-300"></i>
+      <div class="feature-title">Guided Sessions</div>
+      <div class="feature-sub">Cosmic experiences</div>
+    </div>
+  </div>
+
+  <div class="cta-group">
+    <a href="https://violetmedia.org" class="btn-cosmic">
+      <i class="fa-solid fa-arrow-left"></i> Visit Violet Media
+    </a>
+    <a href="https://web.violetmedia.org" class="btn-ghost">
+      <i class="fa-solid fa-globe"></i> Web Design
+    </a>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 <a href="https://violetmedia.org">Violet Media</a> • Perth, Australia</p>
+    <p style="margin-top: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 800;">
+      <span class="cosmic-text">Quality is for the ages.</span>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
